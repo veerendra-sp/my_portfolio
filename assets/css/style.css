@@ -195,6 +195,7 @@ button {
 .section {
   position: relative;
   padding: 96px 0;
+  scroll-margin-top: 76px;
 }
 
 /* Ambient Background */
@@ -1499,16 +1500,55 @@ button {
   gap: 24px;
 }
 
+.certs-grid.certs-grid-single {
+  grid-template-columns: minmax(280px, 460px);
+}
+
 .cert-card {
-  padding: 24px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 14px;
 }
 
 .cert-card:hover {
   transform: translateY(-4px);
   border-color: rgba(var(--accent-rgb), 0.45);
+}
+
+.cert-cover {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 18px 18px 14px;
+  background: var(--card-solid);
+  border-bottom: 1px solid var(--card-border);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.cert-cover img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.55);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-cover:hover img,
+.cert-cover:focus-visible img {
+  transform: scale(1.03);
+}
+
+.cert-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
 }
 
 .cert-top {
@@ -1568,6 +1608,7 @@ button {
 
 .cert-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: auto;
   padding-top: 6px;
@@ -2036,7 +2077,7 @@ body.ps-active .reveal {
   .skills-categories,
   .services-grid,
   .projects-grid,
-  .certs-grid {
+  .certs-grid:not(.certs-grid-single) {
     grid-template-columns: repeat(2, 1fr);
   }
 }

@@ -461,10 +461,33 @@
 
     const grid = document.getElementById("certs-grid");
     grid.innerHTML = "";
+    grid.classList.toggle("certs-grid-single", certCfg.items.length === 1);
 
     certCfg.items.forEach((c) => {
-      const card = el("article", "glass-card cert-card reveal");
+      const cardClass =
+        certCfg.items.length === 1
+          ? "glass-card cert-card cert-card-featured reveal"
+          : "glass-card cert-card reveal";
+      const card = el("article", cardClass);
       card.setAttribute("data-ps", "");
+
+      if (c.imageOrPdfUrl && !c.imageOrPdfUrl.toLowerCase().endsWith(".pdf")) {
+        const cover = el("button", "cert-cover");
+        cover.type = "button";
+        cover.setAttribute("aria-label", `Preview ${c.title}`);
+
+        const img = document.createElement("img");
+        img.src = c.imageOrPdfUrl;
+        img.alt = c.title;
+        img.loading = "lazy";
+        cover.appendChild(img);
+
+        cover.addEventListener("click", () => openCertModal(c));
+        card.appendChild(cover);
+      }
+
+      const body = el("div", "cert-body");
+      body.appendChild(el("h3", "cert-title", c.title));
 
       const top = el("div", "cert-top");
       const iconBox = el("div", "cert-icon");
@@ -475,29 +498,32 @@
       meta.appendChild(el("div", "cert-issuer", c.issuer));
       meta.appendChild(el("div", "cert-date", c.date));
       top.appendChild(meta);
-      card.appendChild(top);
-
-      card.appendChild(el("h3", "cert-title", c.title));
+      body.appendChild(top);
 
       if (c.description) {
-        card.appendChild(el("p", "cert-desc", c.description));
+        body.appendChild(el("p", "cert-desc", c.description));
       }
 
       if (c.credentialId) {
-        card.appendChild(el("div", "cert-id-box", `ID: ${c.credentialId}`));
+        body.appendChild(el("div", "cert-id-box", `ID: ${c.credentialId}`));
       }
 
       if (c.skills && c.skills.length) {
         const tags = el("div", "tech-badges");
         c.skills.forEach((sk) => tags.appendChild(el("span", "tech-badge", sk)));
-        card.appendChild(tags);
+        body.appendChild(tags);
       }
 
       const actions = el("div", "cert-actions");
-      const previewBtn = el("button", "btn btn-primary btn-sm", "Preview");
-      previewBtn.type = "button";
-      previewBtn.addEventListener("click", () => openCertModal(c));
-      actions.appendChild(previewBtn);
+      const linkHref = c.previewUrl || c.imageOrPdfUrl;
+      if (linkHref) {
+        const previewLink = el("a", "btn btn-primary btn-sm");
+        previewLink.href = linkHref;
+        previewLink.target = "_blank";
+        previewLink.rel = "noopener noreferrer";
+        previewLink.innerHTML = `${ICONS.external}<span>Preview Link</span>`;
+        actions.appendChild(previewLink);
+      }
 
       if (c.verifyUrl) {
         const verify = el("a", "btn btn-secondary btn-sm");
@@ -508,7 +534,8 @@
         actions.appendChild(verify);
       }
 
-      card.appendChild(actions);
+      body.appendChild(actions);
+      card.appendChild(body);
       grid.appendChild(card);
     });
   }
@@ -520,12 +547,6 @@
 
     const body = document.getElementById("cert-modal-body");
     body.innerHTML = "";
-
-    if (cert.description) {
-      const desc = el("p", "cert-desc", cert.description);
-      desc.style.marginBottom = "14px";
-      body.appendChild(desc);
-    }
 
     if (cert.imageOrPdfUrl) {
       if (cert.imageOrPdfUrl.toLowerCase().endsWith(".pdf")) {
@@ -539,10 +560,6 @@
         img.alt = cert.title;
         body.appendChild(img);
       }
-    } else {
-      const box = el("div", "cert-id-box");
-      box.textContent = `Credential ID: ${cert.credentialId || "Not specified"} — Add an image or PDF path in data/portfolio-config.js to display the certificate preview here.`;
-      body.appendChild(box);
     }
 
     modal.hidden = false;

@@ -207,9 +207,8 @@ window.PORTFOLIO_CONFIG = {
         issuer:
           "J N N College of Engineering, Shivamogga (Ministry of Education, AICTE & MoE's Innovation Cell)",
         date: "September 17, 2026",
-        credentialId: "SIH 2026 • JNNCE, Shivamogga, Karnataka",
-        description:
-          "Awarded to Veerendra S P for participating in Smart India Hackathon 2026 conducted on September 17, 2026 at J N N College of Engineering, Shivamogga, Karnataka, in collaboration with the Ministry of Education, AICTE, MoE's Innovation Cell, and Institution's Innovation Council.",
+        credentialId: "",
+        description: "",
         skills: [
           "Smart India Hackathon 2026",
           "Problem Solving",
@@ -217,6 +216,7 @@ window.PORTFOLIO_CONFIG = {
           "Innovation",
         ],
         imageOrPdfUrl: "assets/img/sih-2026-certificate.jpg",
+        previewUrl: "assets/img/sih-2026-certificate.jpg",
         verifyUrl: "",
       },
       // Add future certificates here in the same format!
