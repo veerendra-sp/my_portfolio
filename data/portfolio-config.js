@@ -39,6 +39,13 @@ window.PORTFOLIO_CONFIG = {
     frostGlow: true, // Subtle icy frost vignette when snow is active
   },
 
+  folio: {
+    enabled: true, // Interactive 3D Sketchbook / Archival Folio with drag-to-open hand gesture
+    coverTitle: "Archival Folio",
+    coverSubtitle: "Profile, Selected Work & SIH 2026 Certificate",
+    coverEdition: "EDITION 2026 • SHIVAMOGGA",
+  },
+
   // --------------------------------------------------------------------------
   // 2. HERO SECTION
   // --------------------------------------------------------------------------
@@ -110,27 +117,53 @@ window.PORTFOLIO_CONFIG = {
       {
         title: "Frontend",
         items: [
-          { name: "HTML", iconClass: "devicon-html5-plain colored" },
+          { name: "HTML5", iconClass: "devicon-html5-plain colored" },
           { name: "CSS3", iconClass: "devicon-css3-plain colored" },
           { name: "JavaScript", iconClass: "devicon-javascript-plain colored" },
+          { name: "Bootstrap", iconClass: "devicon-bootstrap-plain colored" },
+          { name: "Sass", iconClass: "devicon-sass-original colored" },
+          { name: "AngularJS", iconClass: "devicon-angularjs-plain colored" },
+          { name: "jQuery", iconClass: "devicon-jquery-plain colored" },
         ],
       },
       {
-        title: "Backend & Database",
+        title: "Backend & Core",
         items: [
           { name: "Python", iconClass: "devicon-python-plain colored" },
           { name: "Java", iconClass: "devicon-java-plain colored" },
+          { name: "C", iconClass: "devicon-c-plain colored" },
+          { name: "Flask", iconClass: "devicon-flask-original" },
+          { name: "Django", iconClass: "devicon-django-plain" },
+          { name: "Node.js", iconClass: "devicon-nodejs-plain colored" },
           { name: "SQLite", iconClass: "devicon-sqlite-plain colored" },
           { name: "MySQL", iconClass: "devicon-mysql-plain colored" },
+          { name: "REST APIs", icon: "api" },
         ],
       },
       {
-        title: "Design & Tools",
+        title: "AI / ML & Data",
+        items: [
+          { name: "NumPy", iconClass: "devicon-numpy-plain colored" },
+          { name: "Pandas", iconClass: "devicon-pandas-plain" },
+          { name: "Matplotlib", iconClass: "devicon-matplotlib-plain colored" },
+          { name: "Scikit-learn", iconClass: "devicon-scikitlearn-plain colored" },
+          { name: "TensorFlow", iconClass: "devicon-tensorflow-original colored" },
+          { name: "Keras", iconClass: "devicon-keras-plain colored" },
+          { name: "OpenCV", iconClass: "devicon-opencv-plain colored" },
+        ],
+      },
+      {
+        title: "Design, Tools & Practices",
         items: [
           { name: "GitHub", iconClass: "devicon-github-original" },
           { name: "Git", iconClass: "devicon-git-plain colored" },
           { name: "VS Code", iconClass: "devicon-vscode-plain colored" },
+          { name: "Jupyter", iconClass: "devicon-jupyter-plain colored" },
           { name: "Figma", iconClass: "devicon-figma-plain colored" },
+          { name: "Antigravity", icon: "antigravity" },
+          { name: "UML Modeling", iconClass: "devicon-unifiedmodelinglanguage-plain colored" },
+          { name: "DSA", icon: "dsa" },
+          { name: "Agile & Testing", icon: "agile" },
         ],
       },
     ],
